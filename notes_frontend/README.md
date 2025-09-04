@@ -1,45 +1,28 @@
-# vue-kavia
+# Note Keeper (Vue 3 + Vite)
 
-This template should help get you started developing with Vue 3 in Vite.
+Minimalistic, light-themed notes app with create, edit, delete, list, and search. Notes are stored locally in the browser (localStorage) for now.
 
-## Recommended IDE Setup
+Features:
+- Create, view, edit, and delete notes
+- Search by title or content
+- Responsive layout: header, sidebar list, main editor
+- Light theme with palette:
+  - Primary: #1976d2
+  - Accent:  #82b1ff
+  - Secondary: #424242
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Getting started:
+- Install: npm install
+- Dev: npm run dev
+- Build: npm run build
+- Preview: npm run preview
 
-## Type Support for `.vue` Imports in TS
+Project structure highlights:
+- src/stores/notes.ts: Pinia store with localStorage persistence
+- src/views/NotesView.vue: Main app layout
+- src/components/NotesList.vue: Sidebar with search and list
+- src/components/NoteEditor.vue: Editor for the selected note
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+Notes data:
+- Persisted to localStorage under key `nk.notes.v1`
+- Future integration can swap the store's persistence layer with API calls.
